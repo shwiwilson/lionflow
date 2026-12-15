@@ -442,6 +442,7 @@ class RemoteControl(private val api: StellantisApi, private val secure: SecureSt
                         when (code) {
                             "0", "1", "903" -> onAwake()
                             "not_compatible" -> onUnsupported()
+                            else -> Unit
                         }
                     }
                 }
