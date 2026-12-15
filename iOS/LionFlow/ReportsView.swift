@@ -102,7 +102,7 @@ struct ReportsView: View {
     var body: some View {
         let ui = model.ui
         let r = report()
-        ScreenColumn(wide: wide, maxWidth: 1400) {
+        ScreenColumn(wide: wide, maxWidth: 1400, refreshing: model.ui.refreshing, onRefresh: { model.refreshNow() }) {
             if !wide { BackLink(label: "Home") { model.setTab(.home) } }
             ScreenHeader(kicker: "All your history", title: "Reports") { EmptyView() }
             if ui.tripsLoading {

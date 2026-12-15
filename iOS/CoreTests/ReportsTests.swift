@@ -33,7 +33,7 @@ final class ReportsTests: XCTestCase {
 
     func testMPGFuelReport() {
         let t = Trip(id: "fuel", startMillis: start, endMillis: start + 3_600_000, distanceKm: 100,
-                     durationSec: 3600, liters: 10)
+                     durationSec: 3600, kwh: nil, avgKwhPer100: nil, avgSpeedKmh: 100, liters: 10)
         let input = Reports.Input(trips: [t], charges: [], tempAt: { _ in 10 }, carName: "Car", batteryKwh: nil, fuel: true, currency: "£")
         var mpg = units
         mpg.fuelEconomyUnit = "mpg"

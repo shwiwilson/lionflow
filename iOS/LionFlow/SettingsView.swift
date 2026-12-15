@@ -125,7 +125,7 @@ struct SettingsView: View {
     @State private var currency = ChargeLog.places.currency
 
     var body: some View {
-        ScreenColumn(wide: wide, refreshing: model.ui.refreshing, onRefresh: { model.refresh() }) {
+        ScreenColumn(wide: wide, refreshing: model.ui.refreshing, onRefresh: { model.refreshNow() }) {
             if !wide { BackLink(label: "Home") { model.setTab(.home) } }
             T("Settings").font(LfType.title).foregroundColor(c.text)
             look
