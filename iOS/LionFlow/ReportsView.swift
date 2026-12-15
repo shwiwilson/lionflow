@@ -90,7 +90,7 @@ struct ReportsView: View {
         return Reports.build(
             Reports.Input(trips: ui.trips, charges: charges, tempAt: { temps[$0 / 3_600_000] }, carName: s.carName, batteryKwh: battery, fuel: fuel,
                           currency: places.currency, health: st?.residualKwh != nil ? ChargeSession.healthEstimate(sessions, newKwh)?.0 : nil, tempNote: tempNote),
-            Reports.Units(miles: s.distanceUnit == "mi", fahrenheit: s.tempUnit == "f", locale: L10n.locale, tr: { tr($0) }))
+            Reports.Units(miles: s.distanceUnit == "mi", fahrenheit: s.tempUnit == "f", locale: L10n.locale, fuelEconomyUnit: s.fuelEconomyUnit, tr: { tr($0) }))
     }
 
     /** Everything there is: what the server still has (it keeps about two months; half a year is asked for to be sure), and the history kept on this phone. */

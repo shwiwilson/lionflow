@@ -520,9 +520,20 @@ private struct BatteryCard: View {
             HStack(alignment: .center) {
                 VStack(alignment: .leading, spacing: 0) {
                     T(st?.energyType == "Fuel" ? "Fuel" : "Battery").font(LfType.body).foregroundColor(c.muted)
-                    (Text(verbatim: wholeNumber(st?.batteryPct)).font(.system(size: levelSize, weight: .bold))
-                        + Text(verbatim: " %").font(.system(size: narrow ? 24 : 30, weight: .bold)))
-                        .foregroundColor(c.text).lineLimit(1).fixedSize()
+                    HStack(alignment: .center, spacing: 6) {
+                        (Text(verbatim: wholeNumber(st?.batteryPct)).font(.system(size: levelSize, weight: .bold))
+                            + Text(verbatim: " %").font(.system(size: narrow ? 24 : 30, weight: .bold)))
+                            .foregroundColor(c.text).lineLimit(1).minimumScaleFactor(0.65)
+                        if let st = st, let v = Battery12.reading(st.raw) {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Plain("12 V").font(LfType.tiny).foregroundColor(c.muted)
+                                Plain(Battery12.label(v)).font(LfType.label)
+                                    .foregroundColor(Battery12.isLow(v) ? c.text2 : c.text)
+                            }
+                            .lineLimit(1).fixedSize()
+                            .accessibilityElement(children: .combine)
+                        }
+                    }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 VStack(spacing: 0) {
@@ -808,7 +819,7 @@ private struct TripsCard: View {
         let fuelled = w.trips.filter { $0.liters != nil }
         let liters = fuelled.reduce(0.0) { $0 + ($1.liters ?? 0) }
         let distance = fuelled.reduce(0.0) { $0 + $1.distanceKm }
-        if distance > 1 && liters > 0 { parts.append(Fmt.fixed(liters / distance * 100, 1) + " l/100 km") }
+        if distance > 1 && liters > 0 { parts.append(FuelEconomy.format(liters / distance * 100, s.fuelEconomyUnit)) }
         return parts.joined(separator: " · ")
     }
 
@@ -916,7 +927,7 @@ private struct FuelMonthCard: View {
                 HStack {
                     Plain(fmtDistance(km, s)).font(LfType.tiny).foregroundColor(c.text2)
                     Spacer()
-                    if fuelKm > 0 && liters > 0 { Plain(Fmt.fixed(liters / fuelKm * 100, 1) + " l/100 km").font(LfType.tiny).foregroundColor(c.muted) }
+                    if fuelKm > 0 && liters > 0 { Plain(FuelEconomy.format(liters / fuelKm * 100, s.fuelEconomyUnit)).font(LfType.tiny).foregroundColor(c.muted) }
                 }
             }
         }
