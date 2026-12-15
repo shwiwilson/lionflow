@@ -154,8 +154,8 @@ fun SettingsScreen(vm: AppViewModel, ui: UiState, s: AppSettings) {
                     MildHybridDetection.InsufficientMetadata -> "Automatic · Not sure yet (a plug-in hybrid: choose Off)"
                 }
                 Divider()
-                DropdownRow("48 V mild hybrid", result,
-                    listOf(0 to "Automatic", 1 to "On", 2 to "Off (plug-in hybrid)"),
+                DropdownRow("48 V mild hybrid override", result,
+                    listOf(0 to "Automatic", 1 to "On", 2 to "Off"),
                     when (override) { null -> 0; true -> 1; false -> 2 },
                 ) { mode ->
                     override = if (mode == 0) null else mode == 1
@@ -188,6 +188,8 @@ fun SettingsScreen(vm: AppViewModel, ui: UiState, s: AppSettings) {
         SectionTitle("Units")
         GroupCard {
             SegRow("Distance", listOf("km" to "km", "mi" to "miles"), s.distanceUnit) { v -> set { it.copy(distanceUnit = v) } }
+            Divider()
+            SegRow("Fuel economy", listOf("l100" to "L/100 km", "mpg" to "MPG"), s.fuelEconomyUnit) { v -> set { it.copy(fuelEconomyUnit = v) } }
             Divider()
             SegRow("Charging speed", listOf("kw" to "kW", "range" to if (s.distanceUnit == "mi") "mph" else "km/h", "pct" to "%/h"), s.chargeSpeed) { v -> set { it.copy(chargeSpeed = v) } }
             Divider()
